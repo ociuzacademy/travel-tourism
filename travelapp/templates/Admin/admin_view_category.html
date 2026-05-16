@@ -1,0 +1,33 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+
+<h2> CONTENTS FOR PUBLIC </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Category</th>
+    <th>Place</th>
+    <th>Image</th>
+    <th>Description</th>
+    <th></th>
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.category}}</td>
+    <td>{{x.location}}</td>
+    <td><img src="{{x.img.url}}" width="100px" height="100px"></td>
+    <td>{{x.decription}}</td>
+    <td><a href="/admin_delete_category/?id={{x.id}}">DELETE</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

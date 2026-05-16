@@ -1,0 +1,38 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+ <div class="contact-grids row">
+<div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+  <h2>ADD Blog Post</h2>
+  <br>
+ <form action="/user_add_blog/" method="post" class="signin-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-grids">
+              <div class="form-group">
+                <input type="text" name="title" id="w3lName" placeholder="Blog Title*" class="contact-input" />
+              </div>
+              <div class="form-group">
+              	<input type="file" name="img" class="contact-input" required="">
+               <!--  <input type="email" name="w3lSender" id="w3lSender" placeholder="Your Email*" class="contact-input" required="" /> -->
+              </div>
+             
+            </div>
+            <div class="form-group">
+              <textarea name="description" id="w3lMessage" placeholder="About post...*" required=""></textarea>
+            </div>
+            <!-- <div class="form-group">
+                <textarea name="offers" id="w3lMessage" placeholder="Offer Details...*" required=""></textarea>
+              </div> -->
+            <div class="text-right">
+              <button class="btn btn-style btn-primary">Submit</button>
+            </div>
+          </form>
+      </div>
+  </div>
+</div>
+</section>
+
+
+{% endblock %}

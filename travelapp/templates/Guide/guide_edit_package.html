@@ -1,0 +1,48 @@
+{% extends 'Guide/guide_home.html' %}
+{% block content %}
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+ <div class="contact-grids row">
+<div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+  <h2>Edit Packages</h2>
+  <br>
+ <form action="//" method="post" class="signin-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for x in var %}
+            <div class="input-grids">
+              <div class="form-group">
+                <input type="hidden" name="ii" value="{{ii}}">
+                <input type="text" name="package_name" id="w3lName" value="{{x.package_name}}" class="contact-input" />
+              </div>
+             
+              <div class="form-group">
+                <input type="text" name="location" id="w3lSubect" value="{{x.location}}" class="contact-input" />
+              </div>
+              <div class="form-group">
+                <input type="text" name="days" id="w3lSubect" value="{{x.days}}" class="contact-input" />
+              </div>
+              <div class="form-group">
+                <input type="text" name="amount" id="w3lSubect" value="{{x.amount}}" class="contact-input" />
+              </div>
+            </div>
+            <div class="form-group">
+                <input type="text" name="decription" id="w3lSubect" value="{{x.decription}}" class="contact-input" />
+              <!-- <textarea name="decription" id="w3lMessage" placeholder="More Details...*" required=""></textarea> -->
+            </div>
+            <div class="form-group">
+                <input type="text" name="offers" id="w3lSubect" value="{{x.offers}}" class="contact-input" />
+                <!-- <textarea name="offers" id="w3lMessage" placeholder="Offer Details...*" required=""></textarea> -->
+              </div>
+            <div class="text-right">
+              <button class="btn btn-style btn-primary">Submit</button>
+            </div>
+            {% endfor %}
+          </form>
+      </div>
+  </div>
+</div>
+</section>
+
+
+{% endblock %}

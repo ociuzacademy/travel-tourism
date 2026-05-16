@@ -1,0 +1,50 @@
+{% extends 'about.html' %}
+{% block content %}
+
+
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+    <div class="container py-lg-3">
+      <div class="contact-grids">
+        
+        <div class="col-lg-6 mt-lg-0 mt-5 contact">
+
+           <center><h1>Job seeker Register</h1></center>
+           <br>
+          <form action="/job_seeker_register/" method="post" class="signin-form">
+            {% csrf_token %}
+            <div class="input-grids">
+              <div class="form-group">
+                <input type="text" name="name" id="w3lName" placeholder=" Name*" class="contact-input" />
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" id="w3lSender" placeholder=" Email*" class="contact-input" required="" />
+              </div>
+              <div class="form-group">
+                <input type="text" name="phone" id="w3lSubect" placeholder="Phone Number*" class="contact-input" />
+              </div>
+               <div class="form-group">
+                <input type="password" name="pswd" id="w3lSubect" placeholder="Password*" class="contact-input" />
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea name="address" id="address" placeholder=" Address*" required=""></textarea>
+            </div>
+            <div class="text-right">
+              <button class="btn btn-style btn-primary">Register</button>
+            </div>
+          </form>
+
+
+        </div>
+
+      </div>
+     
+    </div>
+</section>
+
+
+
+
+{% endblock %}

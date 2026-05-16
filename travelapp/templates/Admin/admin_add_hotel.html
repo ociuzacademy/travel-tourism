@@ -1,0 +1,48 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+ <div class="contact-grids row">
+<div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+  <h2>Add Hotel Informations</h2>
+  <br>
+
+  <form action="/admin_add_hotel/" method="post" class="signin-form">
+    {% csrf_token %}
+    <div class="input-grids">
+      <div class="form-group">
+        <input type="text" name="hotel_name" id="w3lName" placeholder="Hotel Name*" class="contact-input" />
+      </div>
+      <div class="form-group">
+        <input type="text" name="hotel_phone" id="w3lSender" placeholder="Hotel Phone*" class="contact-input" required="" />
+      </div>
+      
+      <div class="form-group">
+        <input type="text" name="hotel_country" id="w3lSubect" placeholder="Country*" class="contact-input" />
+      </div>
+      <div class="form-group">
+        <input type="text" name="hotel_state" id="w3lSender" placeholder="State*" class="contact-input" required="" />
+      </div>
+       <div class="form-group">
+        <input type="text" name="hotel_email" id="w3lSubect" placeholder="Email Address*" class="contact-input" />
+      </div>
+      <div class="form-group">
+        <input type="text" name="hotel_website" id="w3lSubect" placeholder="Website link*" class="contact-input" />
+      </div>
+    </div>
+    <div class="form-group">
+      <textarea name="hotel_addr" id="hotel_addr" placeholder="Hotel Address*" required=""></textarea>
+    </div>
+    <div class="text-right">
+      <button class="btn btn-style btn-primary">Add</button>
+    </div>
+  </form>
+
+      </div>
+  </div>
+</div>
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'Guide/guide_home.html' %}
+{% block content %}
+
+
+<h2> ALL Packages </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>package_name</th>
+    <th>location</th>
+    <th>Image</th>
+    <th>days</th>
+    <th>amount</th>
+    <th>decription</th>
+    <th>offers</th>
+    <th></th>
+    <th></th>
+
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.package_name}}</td>
+    <td>{{x.location}}</td>
+    <td><img src="{{x.img.url}}" width="100px" height="100px"></td>
+    <td>{{x.days}}</td>
+    <td>{{x.amount}}</td>
+    <td>{{x.decription}}</td>
+    <td>{{x.offers}}</td>
+    <td><a href="/guide_edit_package/?id={{x.id}}">EDIT</a></td>
+    <td><a href="/guide_delete_package/?id={{x.id}}">DELETE</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

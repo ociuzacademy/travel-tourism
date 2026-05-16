@@ -1,0 +1,32 @@
+{% extends 'Jobseeker/jobseeker_home.html' %}
+{% block content %}
+
+
+<section class="w3l-contact" id="contact">
+    <div class="contact-infubd py-5">
+   <div class="contact-grids row">
+  <div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+    <h2>Upload Your Resume</h2>
+    <br>
+    {% if apply %}
+    <h3 style="color: #FF1654;">Already Applied</h3>
+    {% else %}
+   <form action="/jobseeker_apply/" method="post" class="signin-form" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="input-grids">
+                <div class="form-group">
+                    <input type="file" name="img" class="contact-input" required="">
+                </div>
+              </div>
+              <div class="text-right">
+                <button class="btn btn-style btn-primary">Submit</button>
+              </div>
+    </form>
+    {% endif %}
+        </div>
+    </div>
+  </div>
+  </section>
+
+
+{% endblock %}

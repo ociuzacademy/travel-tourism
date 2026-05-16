@@ -1,0 +1,50 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<h2> All Blog </h2>
+  <br>
+<div class="container" style="height: 500px;">
+
+  {% for x in var %}
+  <div class="gallery">
+    <a  href="#">
+      <img src="{{x.img.url}}" alt="Cinque Terre" width="300" height="200">
+    </a>
+    <div class="desc"><span>Title:</span>{{x.title}}<br><span>Date:</span>{{x.date}}<br><span> Description:</span>{{x.description}}<br>
+        </div>
+    <center> <a href="/user_edit_blog/?id={{x.id}}" class="btn btn-success">EDIT</a> <a href="/user_delete_blog/?id={{x.id}}" class="btn btn-danger">DELETE</a></center>
+  </div>
+  {% endfor %}
+
+</div>
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+  span{
+    color: #FF1654;
+  }
+  div.gallery {
+  margin: 5px;
+  border: 1px solid #ccc;
+  float: left;
+  width: 180px;
+}
+
+div.gallery:hover {
+  border: 1px solid #777;
+}
+
+div.gallery img {
+  width: 100%;
+  height: 200px;
+}
+
+div.desc {
+  padding: 15px;
+  text-align: center;
+}
+</style>
+{% endblock %}

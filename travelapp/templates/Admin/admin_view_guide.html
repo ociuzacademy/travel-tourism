@@ -1,0 +1,37 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+<h2>  Guide List </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Address</th>
+    <th></th>
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.Name}}</td>
+    <td>{{x.Email}}</td>
+    <td>{{x.Phone}}</td>
+    <td>{{x.Address}}</td>
+    <td><a href="/admin_delete_guide/?id={{x.id}}">DELETE</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

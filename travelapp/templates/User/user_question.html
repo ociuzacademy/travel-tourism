@@ -1,0 +1,27 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+
+<section class="w3l-contact" id="contact">
+    <div class="contact-infubd py-5">
+   <div class="contact-grids row">
+  <div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+    <h2>Ask Your Question</h2>
+    <br>
+   <form action="/user_question/" method="post" class="signin-form" enctype="multipart/form-data">
+              {% csrf_token %}
+             
+              <div class="form-group">
+                <textarea name="question" id="w3lMessage" placeholder="Your Question...*" required=""></textarea>
+              </div>
+              <div class="text-right">
+                <button class="btn btn-style btn-primary">Submit</button>
+              </div>
+            </form>
+        </div>
+    </div>
+  </div>
+  </section>
+
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+ <div class="contact-grids row">
+<div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+  <h2>Book Your Trip</h2>
+  <br>
+ <form action="/user_booking/" method="post" class="signin-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-grids">
+                <input type="hidden" name="ii" value="{{ii}}">
+              <div class="form-group">
+                <label>Choose date for Trip</label>
+                <input type="date" name="trip_date" id="w3lName" placeholder="Trip date*" class="contact-input" />
+              </div>
+              <div class="form-group">
+                <label>Total count of persons</label>
+                <input type="number" name="no_person" id="w3lName" placeholder="Total No. Of Person*" class="contact-input" />
+              </div>
+            </div>
+            <!-- <div class="form-group">
+              <textarea name="description" id="w3lMessage" placeholder="About post...*" required=""></textarea>
+            </div> -->
+            <!-- <div class="form-group">
+                <textarea name="offers" id="w3lMessage" placeholder="Offer Details...*" required=""></textarea>
+              </div> -->
+            <div class="text-right">
+              <button class="btn btn-style btn-primary">Submit</button>
+            </div>
+          </form>
+      </div>
+  </div>
+</div>
+</section>
+
+
+{% endblock %}
