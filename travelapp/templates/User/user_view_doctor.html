@@ -1,0 +1,33 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<h2> Doctor Information </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Doctor Details</th>
+    <th>Hospital Details</th>
+    
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.doctor_name}}<br>{{x.department}}<br>{{x.doctor_phone}}</td>
+    <td>{{x.hospital_name}}<br>{{x.hospital_phone}}<br>{{x.hospital_addr}}</td>
+    
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

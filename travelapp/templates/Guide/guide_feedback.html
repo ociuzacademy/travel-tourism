@@ -1,0 +1,33 @@
+{% extends 'Guide/guide_home.html' %}
+{% block content %}
+
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Date</th>
+    <th>User Details</th>
+    <th>Feedback</th>
+   
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.date}}</td>
+    <td>{{x.user_id.Name}} <br>{{x.user_id.Email}}</td>
+    <td>{{x.feedback}}</td>
+   
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'Guide/guide_home.html' %}
+{% block content %}
+
+
+<section class="w3l-contact" id="contact">
+    <div class="contact-infubd py-5">
+   <div class="contact-grids row">
+  <div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+    <h2>Edit Profile </h2>
+    <br>
+   <form action="/guide_edit_profile/" method="post" class="signin-form" enctype="multipart/form-data">
+              {% csrf_token %}
+              {% for x in var %}
+              <div class="input-grids">
+                <div class="form-group">
+                  <input type="text" name="name" id="w3lName"   class="contact-input" value="{{x.Name}}"/>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="email" id="w3lName"   class="contact-input"  value="{{x.Email}}"/>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="phone" id="w3lName"   class="contact-input"  value="{{x.Phone}}"/>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="pswd" id="w3lName"   class="contact-input"  value="{{x.Pswd}}"/>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="address" id="w3lName"   class="contact-input"  value="{{x.Address}}"/>
+                </div>
+
+              
+              </div>
+              
+              <div class="text-right">
+                <button class="btn btn-style btn-primary">Submit</button>
+              </div>
+              {% endfor %}
+            </form>
+        </div>
+    </div>
+  </div>
+  </section>
+
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<h2> All Packages </h2>
+  <br>
+<div class="container" style="height: 500px;">
+
+  {% for x in var %}
+  <div class="gallery">
+    <a target="_blank" href="#">
+      <img src="{{x.img.url}}" alt="Cinque Terre" width="600" height="400">
+    </a>
+    <div class="desc"><span>Location:</span>{{x.location}}<br><span>Total Days:</span>{{x.days}}<br><span> RS. </span>{{x.amount}}<br>
+        <span>More : </span>{{x.decription}}<br> <span>Offers: </span>{{x.offers}}</div>
+    <center> <a href="/user_booking/?id={{x.id}}" class="btn btn-success">Book Now</a></center>
+  </div>
+  {% endfor %}
+
+</div>
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+  span{
+    color: #FF1654;
+  }
+  div.gallery {
+  margin: 5px;
+  border: 1px solid #ccc;
+  float: left;
+  width: 180px;
+}
+
+div.gallery:hover {
+  border: 1px solid #777;
+}
+
+div.gallery img {
+  width: 100%;
+  height: 200px;
+}
+
+div.desc {
+  padding: 15px;
+  text-align: center;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,637 @@
+{% extends 'User/user_home.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+/* Reset parent section constraints inherited from user_home.html's wrapping
+   <section class="w3l-cta4 py-5"> so the chat layout isn't squeezed/centered
+   by styles meant for the plain "Welcome User" hero content. */
+.w3l-cta4{
+    padding-top:0 !important;
+    padding-bottom:0 !important;
+    text-align:left !important;
+}
+.w3l-cta4 .container{
+    padding-top:0 !important;
+    padding-bottom:0 !important;
+    max-width:100% !important;
+}
+
+.chat-container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    font-family:'Lato', sans-serif;
+}
+
+.chat-card{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+    background:#ffffff;
+    box-shadow:0 15px 45px rgba(0,0,0,.08);
+    border:1px solid #eee;
+}
+
+.chat-header{
+    background:#ffffff;
+    color:#111;
+    padding:26px 30px 20px;
+    border-bottom:1px solid #f0f0f0;
+}
+
+.chat-header .eyebrow{
+    font-size:12px;
+    letter-spacing:2px;
+    color:#FF1654;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.chat-header h3{
+    margin:6px 0 0;
+    font-family:'Montserrat', sans-serif;
+    font-weight:700;
+    font-size:26px;
+    color:#111;
+}
+
+.chat-header .route{
+    margin-top:6px;
+    font-size:14px;
+    color:#777;
+}
+
+.chat-header .route .dest{
+    color:#FF1654;
+    font-weight:600;
+}
+
+.stepper{
+    display:flex;
+    align-items:center;
+    padding:14px 30px 0;
+    background:#ffffff;
+}
+
+.stepper .step{
+    flex:1;
+    text-align:center;
+    position:relative;
+}
+
+.stepper .dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#eee;
+    border:2px solid #ddd;
+    margin:0 auto 6px;
+    transition:all .3s ease;
+    position:relative;
+    z-index:2;
+}
+
+.stepper .step.done .dot{
+    background:#FF1654;
+    border-color:#FF1654;
+}
+
+.stepper .step.active .dot{
+    background:#fff;
+    border-color:#FF1654;
+    box-shadow:0 0 0 4px rgba(255,22,84,.15);
+}
+
+.stepper .line{
+    position:absolute;
+    top:4px;
+    left:-50%;
+    width:100%;
+    height:2px;
+    background:#eee;
+    z-index:1;
+}
+
+.stepper .step:first-child .line{ display:none; }
+
+.stepper .step.done .line,
+.stepper .step.active .line{
+    background:#FF1654;
+}
+
+.stepper label{
+    font-size:10px;
+    letter-spacing:1px;
+    color:#aaa;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.stepper .step.active label,
+.stepper .step.done label{
+    color:#111;
+}
+
+.stepper-wrap{
+    background:#ffffff;
+    padding-bottom:16px;
+    border-bottom:1px solid #f0f0f0;
+}
+
+.chat-body{
+    height:520px;
+    overflow-y:auto;
+    background:#fafafa;
+    padding:26px 30px;
+}
+
+.message{
+    display:flex;
+    margin-bottom:16px;
+}
+
+.bot{ justify-content:flex-start; }
+.user{ justify-content:flex-end; }
+
+.avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    margin-right:10px;
+    flex-shrink:0;
+}
+
+.bot .avatar{
+    background:#111;
+    color:#fff;
+}
+
+.user .avatar{
+    background:#FF1654;
+    color:#fff;
+    order:2;
+    margin-right:0;
+    margin-left:10px;
+}
+
+.bubble{
+    max-width:75%;
+    padding:12px 16px;
+    border-radius:12px;
+    font-size:14.5px;
+    line-height:1.6;
+    color:#222;
+}
+
+.bot .bubble{
+    background:#ffffff;
+    border:1px solid #eee;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+
+.user .bubble{
+    background:#FF1654;
+    color:#ffffff;
+    border:none;
+}
+
+.typing{ display:none; }
+
+.typing span{
+    width:6px;
+    height:6px;
+    background:#FF1654;
+    border-radius:50%;
+    display:inline-block;
+    animation:blink 1.2s infinite;
+}
+.typing span:nth-child(2){ animation-delay:.2s; }
+.typing span:nth-child(3){ animation-delay:.4s; }
+
+@keyframes blink{
+    0%{ opacity:.3; transform:translateY(0); }
+    50%{ opacity:1; transform:translateY(-4px); }
+    100%{ opacity:.3; transform:translateY(0); }
+}
+
+.chat-footer{
+    background:#ffffff;
+    padding:20px 30px 26px;
+    border-top:1px solid #f0f0f0;
+}
+
+.field-label{
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:#999;
+    text-transform:uppercase;
+    font-weight:600;
+    margin-bottom:6px;
+    display:block;
+}
+
+.input-group input{
+    height:48px;
+    border-radius:8px 0 0 8px;
+    background:#fafafa;
+    border:1px solid #e5e5e5;
+    color:#222;
+    font-size:14.5px;
+    padding-left:16px;
+}
+
+.input-group input::placeholder{ color:#aaa; }
+.input-group input:focus{
+    background:#fff;
+    border-color:#FF1654;
+    color:#222;
+    box-shadow:none;
+}
+
+.input-group button{
+    border-radius:0 8px 8px 0;
+    width:60px;
+    background:#FF1654;
+    border:1px solid #FF1654;
+    color:#fff;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.input-group button:hover{ background:#e01249; }
+
+#interestBox{ display:none; margin-top:20px; }
+
+.chip{
+    display:inline-block;
+    margin:5px;
+    cursor:pointer;
+}
+
+.chip input{ display:none; }
+
+.chip span{
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:20px;
+    border:1px solid #e5e5e5;
+    background:#fafafa;
+    color:#555;
+    font-size:13px;
+    transition:all .2s ease;
+}
+
+.chip input:checked + span{
+    background:#FF1654;
+    border-color:#FF1654;
+    color:#fff;
+}
+
+#generateBtn{
+    margin-top:16px;
+    background:#111;
+    border:none;
+    color:#fff;
+    font-weight:700;
+    padding:12px 26px;
+    border-radius:8px;
+    letter-spacing:.5px;
+}
+
+#generateBtn:hover{ background:#FF1654; }
+#generateBtn:disabled{ opacity:.5; cursor:not-allowed; }
+
+.result-card{ display:none; margin-top:20px; }
+
+</style>
+
+
+<div class="container py-5">
+<div class="chat-container">
+<div class="card chat-card">
+
+    <div class="chat-header">
+        <div class="eyebrow">✈ Flight Plan · In Progress</div>
+        <h3>AI Travel Planner</h3>
+        <div class="route">YOU <span style="color:#ccc">→</span> <span class="dest" id="routeDest">?</span></div>
+    </div>
+
+    <div class="stepper-wrap">
+        <div class="stepper" id="stepper">
+            <div class="step active" data-step="0"><div class="line"></div><div class="dot"></div><label>Destination</label></div>
+            <div class="step" data-step="1"><div class="line"></div><div class="dot"></div><label>Duration</label></div>
+            <div class="step" data-step="2"><div class="line"></div><div class="dot"></div><label>Budget</label></div>
+            <div class="step" data-step="3"><div class="line"></div><div class="dot"></div><label>Companions</label></div>
+            <div class="step" data-step="4"><div class="line"></div><div class="dot"></div><label>Interests</label></div>
+        </div>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message bot">
+            <div class="avatar">✈</div>
+            <div class="bubble">
+                Hello 👋<br><br>
+                I'm your AI Travel Assistant. I'll help you build a personalized itinerary.
+                <br><br>
+                <b>Where would you like to travel?</b>
+            </div>
+        </div>
+
+        <div id="typing" class="message bot typing">
+            <div class="avatar">✈</div>
+            <div class="bubble"><span></span><span></span><span></span></div>
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <form id="chatForm" method="post" action="javascript:void(0);">
+            {% csrf_token %}
+            <span class="field-label" id="inputLabel">Your Answer</span>
+            <div class="input-group">
+                <input type="text" id="message" class="form-control" placeholder="Type here..." autocomplete="off" required>
+                <button class="btn" type="submit">➤</button>
+            </div>
+        </form>
+
+        <div id="interestBox">
+            <span class="field-label">Select Interests</span>
+            <label class="chip"><input type="checkbox" value="Nature"><span>🌿 Nature</span></label>
+            <label class="chip"><input type="checkbox" value="Adventure"><span>🧗 Adventure</span></label>
+            <label class="chip"><input type="checkbox" value="Wildlife"><span>🦁 Wildlife</span></label>
+            <label class="chip"><input type="checkbox" value="Photography"><span>📷 Photography</span></label>
+            <label class="chip"><input type="checkbox" value="Shopping"><span>🛍 Shopping</span></label>
+            <label class="chip"><input type="checkbox" value="Food"><span>🍽 Food</span></label>
+            <label class="chip"><input type="checkbox" value="Beach"><span>🏖 Beach</span></label>
+            <label class="chip"><input type="checkbox" value="Culture"><span>🏛 Culture</span></label>
+            <br>
+            <button id="generateBtn" type="button">Generate My Trip →</button>
+        </div>
+
+        <div id="resultCard" class="result-card"></div>
+    </div>
+
+</div>
+</div>
+</div>
+
+<script>
+window.addEventListener('load', function () {
+
+let step = 0;
+
+let tripData = {
+    destination: "",
+    days: "",
+    budget: "",
+    travellers: "2",
+    travel_type: "",
+    interests: ""
+};
+
+const questions = [
+    "How many days are you planning for your trip?",
+    "What is your approximate budget? (₹)",
+    "Who are you travelling with? (Solo / Couple / Family / Friends)",
+    "Great! Now select your interests below and click 'Generate My Trip'."
+];
+
+const inputLabels = ["Your Answer","Number Of Days","Budget (₹)","Travelling With"];
+
+function setStep(n){
+    $(".stepper .step").each(function(){
+        let i = parseInt($(this).data("step"));
+        $(this).removeClass("active done");
+        if(i < n) $(this).addClass("done");
+        else if(i === n) $(this).addClass("active");
+    });
+}
+
+function botMessage(message){
+    $("#typing").html(
+        '<div class="avatar">✈</div>'+
+        '<div class="bubble">'+
+        '<span style="font-size:12px;color:#FF1654;">Planning route…</span>'+
+        '<div class="progress mt-2" style="height:4px;background:#eee;">'+
+        '<div class="progress-bar progress-bar-striped progress-bar-animated" style="width:100%;background:#FF1654;"></div>'+
+        '</div>'+
+        '</div>'
+    );
+    $("#typing").show();
+    let body = $("#chatBody");
+    body.scrollTop(body[0].scrollHeight);
+
+    setTimeout(function(){
+        $("#typing").hide();
+        body.append(
+            '<div class="message bot">'+
+            '<div class="avatar">✈</div>'+
+            '<div class="bubble">'+message+'</div>'+
+            '</div>'
+        );
+        body.scrollTop(body[0].scrollHeight);
+    },900);
+}
+
+function userMessage(message){
+    let body = $("#chatBody");
+    body.append(
+        '<div class="message user">'+
+        '<div class="bubble">'+message+'</div>'+
+        '<div class="avatar">🧳</div>'+
+        '</div>'
+    );
+    body.scrollTop(body[0].scrollHeight);
+}
+
+$("#chatForm").on("submit", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+
+    let msg = $("#message").val().trim();
+    if(msg=="") return false;
+    userMessage(msg);
+    $("#message").val("");
+
+    if(step==0){
+        tripData.destination = msg;
+        $("#routeDest").text(msg);
+        step++;
+        setStep(step);
+        $("#inputLabel").text(inputLabels[step]);
+        botMessage(questions[0]);
+        return false;
+    }
+
+    if(step==1){
+        tripData.days = msg;
+        step++;
+        setStep(step);
+        $("#inputLabel").text(inputLabels[step]);
+        botMessage(questions[1]);
+        return false;
+    }
+
+    if(step==2){
+        tripData.budget = msg;
+        step++;
+        setStep(step);
+        $("#inputLabel").text(inputLabels[step]);
+        botMessage(questions[2]);
+        return false;
+    }
+
+    if(step==3){
+        tripData.travel_type = msg;
+        step++;
+        setStep(step);
+        $("#interestBox").css("display", "block");
+        botMessage(questions[3]);
+        $("#chatForm").find("input, button").prop("disabled", true);
+        $("#chatForm").hide();
+        return false;
+    }
+
+    return false;
+});
+
+$("#generateBtn").on("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+
+    let interests = [];
+    document.querySelectorAll("#interestBox input:checked").forEach(function(el){
+        interests.push(el.value);
+    });
+    tripData.interests = interests.join(",");
+
+    $("#interestBox").hide();
+    $("#typing").show();
+    $(this).prop("disabled", true);
+
+    const csrfToken = document.querySelector("input[name=csrfmiddlewaretoken]").value;
+
+    const formData = new URLSearchParams();
+    formData.append("csrfmiddlewaretoken", csrfToken);
+    formData.append("destination", tripData.destination);
+    formData.append("budget", tripData.budget);
+    formData.append("days", tripData.days);
+    formData.append("travellers", tripData.travellers);
+    formData.append("travel_type", tripData.travel_type);
+    formData.append("interests", tripData.interests);
+
+    console.log("Submitting trip data:", tripData);
+
+    fetch("{% url 'generate_trip_plan' %}", {
+        method: "POST",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest"
+        },
+        body: formData
+    })
+    .then(function(res){
+        if(!res.ok){
+            throw new Error("HTTP " + res.status);
+        }
+        return res.json();
+    })
+    .then(function(response){
+        console.log("Server response:", response);
+        $("#typing").hide();
+
+        if(response.status){
+            $("#chatBody").append(
+                '<div class="message bot">'+
+                '<div class="avatar">✈</div>'+
+                '<div class="bubble" style="width:100%;max-width:100%;">' +
+                    '<div id="tripPlan">' +
+                    response.response +
+                    '</div>' +
+                '</div>' +
+                '</div>'
+            );
+
+            $("#chatBody").append(
+                '<div class="text-center mt-4 mb-4">' +
+                    '<a href="/user_view_package/" class="btn btn-dark m-2">📦 View Packages</a>' +
+                    '<a href="/user_view_hotel/" class="btn m-2" style="background:#FF1654;color:#fff;">🏨 Hotels</a>' +
+                    '<a href="/user_view_doctor/" class="btn btn-outline-dark m-2">🧑‍💼 Guides</a>' +
+                    '<button id="downloadPdf" class="btn btn-danger m-2">📄 Download PDF</button>' +
+                '</div>'
+            );
+        } else {
+            $("#chatBody").append(
+                '<div class="message bot">'+
+                '<div class="avatar">✈</div>'+
+                '<div class="bubble" style="border:1px solid #f5c2c7;background:#fff5f5;color:#b02a37;">'+response.response+'</div>'+
+                '</div>'
+            );
+            $("#generateBtn").prop("disabled", false);
+            $("#interestBox").show();
+        }
+
+        let body = $("#chatBody");
+        body.scrollTop(body[0].scrollHeight);
+    })
+    .catch(function(err){
+        console.error("Fetch error:", err);
+        $("#typing").hide();
+        $("#chatBody").append(
+            '<div class="message bot">'+
+            '<div class="avatar">✈</div>'+
+            '<div class="bubble" style="border:1px solid #f5c2c7;background:#fff5f5;color:#b02a37;">'+
+            'Something went wrong talking to the server ('+err.message+'). Check the Django console for the traceback.'+
+            '</div></div>'
+        );
+        $("#generateBtn").prop("disabled", false);
+        $("#interestBox").show();
+    });
+});
+
+// downloadPdf handler moved INSIDE this closure so it can see tripData.
+// Previously this was placed after the closing `});` of the load listener,
+// which put it in a different scope and caused
+// "Uncaught ReferenceError: tripData is not defined".
+$(document).on("click","#downloadPdf",function(){
+
+    const element = document.getElementById("tripPlan");
+
+    if(!element){
+        alert("Trip plan not found.");
+        return;
+    }
+
+    const opt = {
+        margin:0.5,
+        filename: tripData.destination.replace(/\s+/g, "_") + "_Travel_Plan.pdf",
+        image:{
+            type:"jpeg",
+            quality:0.98
+        },
+        html2canvas:{
+            scale:2,
+            useCORS:true,
+            scrollY:0
+        },
+        jsPDF:{
+            unit:"in",
+            format:"a4",
+            orientation:"portrait"
+        }
+    };
+
+    html2pdf().set(opt).from(element).save();
+
+});
+
+}); // closes window.addEventListener('load', ...)
+</script>
+{% endblock %}

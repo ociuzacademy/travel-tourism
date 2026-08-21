@@ -1,0 +1,35 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+<h2> Hotel Information </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Hotel Details</th>
+    <th>Hotel place address</th>
+    <!-- <th></th> -->
+    <th></th>
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.hotel_name}}<br>{{x.hotel_phone}}<br>{{x.hotel_email}}<br>{{x.hotel_website}}</td>
+    <td>{{x.hotel_addr}}<br>{{x.hotel_country}}<br>{{x.hotel_state}}</td>
+    <!-- <td><a href="//?id={{x.id}}">EDIT</a></td> -->
+    <td><a href="/admin_delete_hotel/?id={{x.id}}">DELETE</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

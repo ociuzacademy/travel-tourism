@@ -1,0 +1,33 @@
+{% extends 'User/user_home.html' %}
+{% block content %}
+
+<h2> Question and Reply </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Question</th>
+    <th>Replay</th>
+   
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.question}}</td>
+    <td>{{x.reply}}</td>
+    
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

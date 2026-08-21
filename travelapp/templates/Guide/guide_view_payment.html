@@ -1,0 +1,44 @@
+{% extends 'Guide/guide_home.html' %}
+{% block content %}
+
+<h2>Payment Details </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Date</th>
+    <th>User Details</th>
+    <th>Package</th>
+    <th>Booking Details</th>
+    <th>Payment Details</th>
+    <!-- <th>Status</th> -->
+    
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.date}}</td>
+    <td>{{x.user_id.Name}}<br>{{x.user_id.Email}}<br>{{x.user_id.Phone}}</td>
+    <td>{{x.package_id.package_name}}<br>{{x.package_id.location}}<br>Days:{{x.package_id.days}}<br>{{x.package_id.amount}}/-per head</td>
+    <td>Trip Date:{{x.trip_date}}<br>Count of people:{{x.no_person}}<br>Booking date:{{x.date}}</td>
+    <td>Total Amount:{{x.tot_price}}/-</td>
+    <!-- <td>{{x.status}}</td> -->
+    
+  </tr>
+  {% endfor %}
+</table>
+<br>
+
+
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

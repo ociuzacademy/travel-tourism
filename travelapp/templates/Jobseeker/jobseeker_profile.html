@@ -1,0 +1,36 @@
+{% extends 'Jobseeker/jobseeker_home.html' %}
+{% block content %}
+
+
+<h2>Profile </h2>
+<table class="table" border="1">
+    {% for x in var %}
+ 
+    <tr>
+    <th>Name</th><td>{{x.Name}}</td></tr>
+    <tr>
+    <th>Email</th><td>{{x.Email}}</td></tr>
+    <tr>
+    <th>Phone</th><td>{{x.Phone}}</td></tr>
+    <tr>
+    <th>Address</th> <td>{{x.Address}}</td>
+  </tr>
+  <tr>
+    <th>Password</th> <td>{{x.Pswd}}</td>
+  </tr>
+  <tr><td colspan="2"><a href="/jobseeker_edit_profile/" class="btn btn-primary">EDIT</a></td></tr>
+ 
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<!-- <style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style> -->
+{% endblock %}

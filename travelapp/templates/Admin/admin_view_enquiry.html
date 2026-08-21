@@ -1,0 +1,37 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+<h2> Public Enquiries </h2>
+  <br>
+<table class="table" border="1">
+  <tr>
+    <th>Sl.No.</th>
+    <th>Date</th>
+    <th>Name & Email</th>
+    <th>Subject</th>
+    <th>Message</th>
+    
+  </tr>
+  {% for x in var %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{x.date}}</td>
+    <td>{{x.name}}<br>{{x.email}}</td>
+    <td>{{x.sub}}</td>
+    <td>{{x.msg}}</td>
+    
+  </tr>
+  {% endfor %}
+</table>
+
+
+
+
+
+
+<style type="text/css">
+  th{
+    background-color: #FF1654;
+  }
+</style>
+{% endblock %}

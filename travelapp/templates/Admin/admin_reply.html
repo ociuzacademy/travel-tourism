@@ -1,0 +1,31 @@
+{% extends 'Admin/admin_home.html' %}
+{% block content %}
+
+<section class="w3l-contact" id="contact">
+  <div class="contact-infubd py-5">
+ <div class="contact-grids row">
+<div class="col-lg-6 mt-lg-0 mt-5 contact-right">
+  <h2>SEND REPLY</h2>
+  <br>
+ <form action="/admin_reply/" method="post" class="signin-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="hidden" name="ii" value="{{ii}}">
+                {% for x in var %}
+                <input type="text" name="question" id="w3lName" value="{{x.question}}" class="contact-input" disabled/>
+                {% endfor %}
+              </div>
+            <div class="form-group">
+              <textarea name="reply" id="w3lMessage" placeholder="Reply Here...*" required=""></textarea>
+            </div>
+            <div class="text-right">
+              <button class="btn btn-style btn-primary">Submit</button>
+            </div>
+          </form>
+      </div>
+  </div>
+</div>
+</section>
+
+
+{% endblock %}
